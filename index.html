@@ -7,8 +7,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f2744;
-      --accent: #9b1c1c;
+      --primary: #0f2744;      /* كحلي غامق */
+      --accent: #9b1c1c;       /* أحمر غامق */
       --bg: #f4f6f9;
       --card: #ffffff;
       --text: #1e293b;
@@ -16,8 +16,18 @@
       --border: #e2e8f0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-    body { background-color: var(--bg); color: var(--text); min-height: 100vh; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
 
     header {
       background: linear-gradient(135deg, var(--primary), #1e3a5f);
@@ -39,10 +49,26 @@
       gap: 1rem;
     }
 
-    .logo { font-size: 1.6rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; }
-    .logo span { background: var(--accent); padding: 0.1rem 0.55rem; border-radius: 8px; font-size: 0.9rem; }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
 
-    .search-bar { flex: 1; max-width: 420px; }
+    .logo span {
+      background: var(--accent);
+      padding: 0.1rem 0.55rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 420px;
+    }
+
     .search-bar input {
       width: 100%;
       padding: 0.65rem 1rem;
@@ -63,6 +89,11 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
+      transition: opacity 0.2s;
+    }
+
+    .cart-btn:hover {
+      opacity: 0.9;
     }
 
     .cart-count {
@@ -85,8 +116,15 @@
       box-shadow: 0 8px 20px rgba(15,39,68,0.15);
     }
 
-    .hero h1 { font-size: 2rem; margin-bottom: 0.4rem; }
-    .hero p { font-size: 1.05rem; opacity: 0.92; }
+    .hero h1 {
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      opacity: 0.92;
+    }
 
     .categories {
       max-width: 1200px;
@@ -116,7 +154,11 @@
       border-color: var(--primary);
     }
 
-    .container { max-width: 1200px; margin: 1.5rem auto 3rem; padding: 0 1rem; }
+    .container {
+      max-width: 1200px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1rem;
+    }
 
     .products-grid {
       display: grid;
@@ -132,13 +174,31 @@
       box-shadow: 0 4px 10px rgba(0,0,0,0.04);
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s;
     }
 
-    .product-card:hover { transform: translateY(-4px); }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    }
 
-    .product-img-wrap { position: relative; height: 190px; background: #e2e8f0; overflow: hidden; }
-    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .product-img-wrap {
+      position: relative;
+      height: 190px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.05);
+    }
 
     .badge {
       position: absolute;
@@ -152,12 +212,38 @@
       font-weight: 600;
     }
 
-    .product-info { padding: 1rem; display: flex; flex-direction: column; flex: 1; }
-    .product-title { font-size: 1.08rem; font-weight: 700; color: var(--primary); margin-bottom: 0.35rem; }
-    .product-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem; flex: 1; }
+    .product-info {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
 
-    .product-footer { display: flex; align-items: center; justify-content: space-between; }
-    .price { font-size: 1.15rem; font-weight: 800; color: var(--accent); }
+    .product-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
 
     .add-btn {
       background: var(--primary);
@@ -167,8 +253,12 @@
       border-radius: 8px;
       font-weight: 700;
       cursor: pointer;
+      transition: background 0.2s;
     }
-    .add-btn:hover { background: var(--accent); }
+
+    .add-btn:hover {
+      background: var(--accent);
+    }
 
     .overlay {
       position: fixed;
@@ -192,7 +282,10 @@
       box-shadow: 4px 0 20px rgba(0,0,0,0.2);
     }
 
-    .cart-drawer.open, .overlay.open { display: flex; }
+    .cart-drawer.open,
+    .overlay.open {
+      display: flex;
+    }
 
     .cart-header {
       background: var(--primary);
@@ -203,23 +296,100 @@
       align-items: center;
     }
 
-    .close-btn { background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+    .close-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
 
-    .cart-items { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.85rem; }
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
 
-    .cart-item { display: flex; gap: 0.75rem; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
-    .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
-    .cart-item-details { flex: 1; }
-    .cart-item-title { font-weight: 700; font-size: 0.92rem; }
-    .cart-item-price { color: var(--accent); font-weight: 700; font-size: 0.88rem; }
+    .cart-item {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
 
-    .qty-controls { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.3rem; }
-    .qty-btn { background: var(--bg); border: 1px solid var(--border); width: 24px; height: 24px; border-radius: 6px; font-weight: 700; cursor: pointer; }
-    .remove-btn { background: none; border: none; color: #dc2626; font-size: 0.82rem; cursor: pointer; font-weight: 700; }
+    .cart-item img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
 
-    .cart-footer { border-top: 2px solid var(--border); padding: 1rem 1.25rem; background: #f8fafc; }
-    .summary-row { display: flex; justify-content: space-between; margin-bottom: 0.4rem; font-size: 0.95rem; }
-    .summary-row.total { font-size: 1.15rem; font-weight: 800; color: var(--primary); border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.5rem; }
+    .cart-item-details {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .cart-item-price {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.3rem;
+    }
+
+    .qty-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-size: 0.82rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .cart-footer {
+      border-top: 2px solid var(--border);
+      padding: 1rem 1.25rem;
+      background: #f8fafc;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .summary-row.total {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary);
+      border-top: 1px solid var(--border);
+      padding-top: 0.5rem;
+      margin-top: 0.5rem;
+    }
 
     .checkout-btn {
       width: 100%;
@@ -248,7 +418,14 @@
       z-index: 300;
     }
 
-    footer { text-align: center; padding: 1.5rem; color: var(--muted); font-size: 0.9rem; border-top: 1px solid var(--border); background: #fff; }
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
   </style>
 </head>
 <body>
@@ -271,11 +448,11 @@
   </section>
 
   <div class="categories" id="categoryButtons">
-    <button class="cat-btn active" onclick="selectCategory('الكل', this)">الكل (16)</button>
-    <button class="cat-btn" onclick="selectCategory('القهوة المختصة', this)">القهوة المختصة (4)</button>
-    <button class="cat-btn" onclick="selectCategory('العطور', this)">العطور (4)</button>
-    <button class="cat-btn" onclick="selectCategory('الإلكترونيات', this)">الإلكترونيات (4)</button>
-    <button class="cat-btn" onclick="selectCategory('الهدايا والإكسسوارات', this)">الهدايا والإكسسوارات (4)</button>
+    <button class="cat-btn active" data-cat="all" onclick="filterBy('all', this)">الكل (16)</button>
+    <button class="cat-btn" data-cat="coffee" onclick="filterBy('coffee', this)">القهوة المختصة (4)</button>
+    <button class="cat-btn" data-cat="perfume" onclick="filterBy('perfume', this)">العطور (4)</button>
+    <button class="cat-btn" data-cat="electronics" onclick="filterBy('electronics', this)">الإلكترونيات (4)</button>
+    <button class="cat-btn" data-cat="gifts" onclick="filterBy('gifts', this)">الهدايا والإكسسوارات (4)</button>
   </div>
 
   <main class="container">
@@ -302,122 +479,151 @@
   <footer>© 2026 متجر فهد — جميع الحقوق محفوظة (مشروع تعليمي تجريبي)</footer>
 
   <script>
+    const categoryNames = {
+      all: "الكل",
+      coffee: "القهوة المختصة",
+      perfume: "العطور",
+      electronics: "الإلكترونيات",
+      gifts: "الهدايا والإكسسوارات"
+    };
+
     const products = [
-      { id: 1, name: "حبوب قهوة إثيوبية مختصة", category: "القهوة المختصة", price: 68, image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80", description: "محمصة طازجة بإيحاءات التوت والشوكولاتة، وزن 250 جرام." },
-      { id: 2, name: "أداة تقطير V60 زجاجية", category: "القهوة المختصة", price: 95, image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80", description: "تصميم أنيق مقاوم للحرارة لاستخلاص مثالي للقهوة المقطرة." },
-      { id: 3, name: "مطحنة قهوة يدوية", category: "القهوة المختصة", price: 140, image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80", description: "تروس معدنية قابلة للتعديل للحصول على درجة الطحن المناسبة." },
-      { id: 4, name: "كوب قهوة سيراميك فاخر", category: "القهوة المختصة", price: 45, image: "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=600&q=80", description: "كوب مصنوع يدوياً يحفظ حرارة القهوة لفترة أطول." },
+      // القهوة المختصة (4)
+      { id: 1, name: "حبوب قهوة إثيوبية مختصة", categoryKey: "coffee", price: 68, image: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=600&q=80", description: "محمصة طازجة بإيحاءات التوت والشوكولاتة، وزن 250 جرام." },
+      { id: 2, name: "أداة تقطير V60 زجاجية", categoryKey: "coffee", price: 95, image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80", description: "تصميم أنيق مقاوم للحرارة لاستخلاص مثالي للقهوة المقطرة." },
+      { id: 3, name: "مطحنة قهوة يدوية", categoryKey: "coffee", price: 140, image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80", description: "تروس معدنية قابلة للتعديل للحصول على درجة الطحن المناسبة." },
+      { id: 4, name: "كوب قهوة سيراميك فاخر", categoryKey: "coffee", price: 45, image: "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=600&q=80", description: "كوب مصنوع يدوياً يحفظ حرارة القهوة لفترة أطول." },
 
-      { id: 5, name: "عطر عود نجد الفاخر", category: "العطور", price: 220, image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80", description: "مزيج شرقي فاخر من العود والعنبر والمسك، حجم 100 مل." },
-      { id: 6, name: "عطر مسك الختام الأبيض", category: "العطور", price: 165, image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80", description: "رائحة منعشة وهادئة تناسب الاستخدام اليومي والمناسبات." },
-      { id: 7, name: "عطر عنبر الليل الكلاسيكي", category: "العطور", price: 195, image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80", description: "ثبات عالٍ وفوحان مميز بنفحات الأخشاب والفانيليا." },
-      { id: 8, name: "مجموعة عطور السفر (3×30 مل)", category: "العطور", price: 180, image: "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=600&q=80", description: "ثلاث روائح متنوعة بحجم عملي مثالي للتنقل والسفر." },
+      // العطور (4)
+      { id: 5, name: "عطر عود نجد الفاخر", categoryKey: "perfume", price: 220, image: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=600&q=80", description: "مزيج شرقي فاخر من العود والعنبر والمسك، حجم 100 مل." },
+      { id: 6, name: "عطر مسك الختام الأبيض", categoryKey: "perfume", price: 165, image: "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=600&q=80", description: "رائحة منعشة وهادئة تناسب الاستخدام اليومي والمناسبات." },
+      { id: 7, name: "عطر عنبر الليل الكلاسيكي", categoryKey: "perfume", price: 195, image: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?auto=format&fit=crop&w=600&q=80", description: "ثبات عالٍ وفوحان مميز بنفحات الأخشاب والفانيليا." },
+      { id: 8, name: "مجموعة عطور السفر (3×30 مل)", categoryKey: "perfume", price: 180, image: "https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?auto=format&fit=crop&w=600&q=80", description: "ثلاث روائح متنوعة بحجم عملي مثالي للتنقل والسفر." },
 
-      { id: 9, name: "سماعة رأس لاسلكية عازلة للصوت", category: "الإلكترونيات", price: 299, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80", description: "صوت نقي مع بطارية تدوم حتى 30 ساعة من التشغيل المتواصل." },
-      { id: 10, name: "ساعة ذكية رياضية", category: "الإلكترونيات", price: 250, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80", description: "تتبع اللياقة البدنية، معدل النبض، وإشعارات الهاتف الذكي." },
-      { id: 11, name: "مكبر صوت بلوتوث محمول", category: "الإلكترونيات", price: 135, image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80", description: "مقاوم للماء بتصميم مدمج وصوت محيطي قوي." },
-      { id: 12, name: "لوحة مفاتيح ميكانيكية لاسلكية", category: "الإلكترونيات", price: 320, image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80", description: "إضاءة خلفية هادئة واستجابة سريعة مثالية للعمل والدراسة." },
+      // الإلكترونيات (4)
+      { id: 9, name: "سماعة رأس لاسلكية عازلة للصوت", categoryKey: "electronics", price: 299, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80", description: "صوت نقي مع بطارية تدوم حتى 30 ساعة من التشغيل المتواصل." },
+      { id: 10, name: "ساعة ذكية رياضية", categoryKey: "electronics", price: 250, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80", description: "تتبع اللياقة البدنية، معدل النبض، وإشعارات الهاتف الذكي." },
+      { id: 11, name: "مكبر صوت بلوتوث محمول", categoryKey: "electronics", price: 135, image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80", description: "مقاوم للماء بتصميم مدمج وصوت محيطي قوي." },
+      { id: 12, name: "لوحة مفاتيح ميكانيكية لاسلكية", categoryKey: "electronics", price: 320, image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80", description: "إضاءة خلفية هادئة واستجابة سريعة مثالية للعمل والدراسة." },
 
-      { id: 13, name: "نظارة شمسية كلاسيكية", category: "الهدايا والإكسسوارات", price: 155, image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=80", description: "حماية كاملة من الأشعة فوق البنفسجية بإطار أنيق وخفيف." },
-      { id: 14, name: "محفظة جلد طبيعي فاخرة", category: "الهدايا والإكسسوارات", price: 110, image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80", description: "تصميم نحيف يتسع للبطاقات والنقود مع علبة إهداء أنيقة." },
-      { id: 15, name: "صندوق هدايا متكامل", category: "الهدايا والإكسسوارات", price: 240, image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80", description: "تغليف فاخر جاهز للإهداء في المناسبات الخاصة." },
-      { id: 16, name: "ساعة يد رسمية بسير جلد", category: "الهدايا والإكسسوارات", price: 275, image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80", description: "مظهر كلاسيكي أنيق مناسب للإطلالات الرسمية واليومية." }
+      // الهدايا والإكسسوارات (4)
+      { id: 13, name: "نظارة شمسية كلاسيكية", categoryKey: "gifts", price: 155, image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=80", description: "حماية كاملة من الأشعة فوق البنفسجية بإطار أنيق وخفيف." },
+      { id: 14, name: "محفظة جلد طبيعي فاخرة", categoryKey: "gifts", price: 110, image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80", description: "تصميم نحيف يتسع للبطاقات والنقود مع علبة إهداء أنيقة." },
+      { id: 15, name: "صندوق هدايا متكامل", categoryKey: "gifts", price: 240, image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=600&q=80", description: "تغليف فاخر جاهز للإهداء في المناسبات الخاصة." },
+      { id: 16, name: "ساعة يد رسمية بسير جلد", categoryKey: "gifts", price: 275, image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=600&q=80", description: "مظهر كلاسيكي أنيق مناسب للإطلالات الرسمية واليومية." }
     ];
 
     let cart = [];
-    let currentCategory = "الكل";
+    let currentCategory = "all";
     let searchQuery = "";
 
-    function selectCategory(cat, btnElement) {
-      currentCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      if (btnElement) btnElement.classList.add("active");
+    function filterBy(catKey, btnElement) {
+      currentCategory = catKey;
+      const buttons = document.querySelectorAll(".cat-btn");
+      buttons.forEach(function(b) {
+        b.classList.remove("active");
+      });
+      if (btnElement) {
+        btnElement.classList.add("active");
+      }
       renderProducts();
     }
 
     function handleSearch(val) {
-      searchQuery = val.trim();
+      searchQuery = val.trim().toLowerCase();
       renderProducts();
     }
 
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
-      const filtered = products.filter(p => {
-        const matchCat = currentCategory === "الكل" || p.category === currentCategory;
-        const matchSearch = p.name.includes(searchQuery) || p.description.includes(searchQuery);
+      const filtered = products.filter(function(p) {
+        const matchCat = (currentCategory === "all") || (p.categoryKey === currentCategory);
+        const matchSearch = !searchQuery || p.name.toLowerCase().includes(searchQuery) || p.description.toLowerCase().includes(searchQuery);
         return matchCat && matchSearch;
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:2rem;">لا توجد منتجات مطابقة.</p>';
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:2rem;">لا توجد منتجات مطابقة لبحثك.</p>';
         return;
       }
 
-      grid.innerHTML = filtered.map(p => `
-        <div class="product-card">
-          <div class="product-img-wrap">
-            <img src="${p.image}" alt="${p.name}" loading="lazy" />
-            <span class="badge">${p.category}</span>
-          </div>
-          <div class="product-info">
-            <h3 class="product-title">${p.name}</h3>
-            <p class="product-desc">${p.description}</p>
-            <div class="product-footer">
-              <span class="price">${p.price} ر.س</span>
-              <button class="add-btn" onclick="addToCart(${p.id})">أضف للسلة +</button>
-            </div>
-          </div>
-        </div>
-      `).join("");
+      grid.innerHTML = filtered.map(function(p) {
+        const catLabel = categoryNames[p.categoryKey] || "";
+        return (
+          '<div class="product-card">' +
+            '<div class="product-img-wrap">' +
+              '<img src="' + p.image + '" alt="' + p.name + '" loading="lazy" />' +
+              '<span class="badge">' + catLabel + '</span>' +
+            '</div>' +
+            '<div class="product-info">' +
+              '<h3 class="product-title">' + p.name + '</h3>' +
+              '<p class="product-desc">' + p.description + '</p>' +
+              '<div class="product-footer">' +
+                '<span class="price">' + p.price + ' ر.س</span>' +
+                '<button class="add-btn" onclick="addToCart(' + p.id + ')">أضف للسلة +</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join("");
     }
 
     function addToCart(id) {
-      const product = products.find(p => p.id === id);
-      const existing = cart.find(i => i.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ ...product, qty: 1 });
+      const product = products.find(function(p) { return p.id === id; });
+      if (!product) return;
+      const existing = cart.find(function(i) { return i.id === id; });
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, qty: 1 });
+      }
       updateCartUI();
       showToast('تمت إضافة "' + product.name + '" إلى السلة');
     }
 
     function changeQty(id, delta) {
-      const item = cart.find(i => i.id === id);
+      const item = cart.find(function(i) { return i.id === id; });
       if (!item) return;
       item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      if (item.qty <= 0) {
+        cart = cart.filter(function(i) { return i.id !== id; });
+      }
       updateCartUI();
     }
 
     function removeItem(id) {
-      cart = cart.filter(i => i.id !== id);
+      cart = cart.filter(function(i) { return i.id !== id; });
       updateCartUI();
     }
 
     function updateCartUI() {
-      document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+      const totalCount = cart.reduce(function(s, i) { return s + i.qty; }, 0);
+      document.getElementById("cartCount").textContent = totalCount;
       const itemsEl = document.getElementById("cartItems");
 
       if (cart.length === 0) {
         itemsEl.innerHTML = '<p style="text-align:center;color:#64748b;margin-top:2rem;">السلة فارغة حالياً.</p>';
       } else {
-        itemsEl.innerHTML = cart.map(item => `
-          <div class="cart-item">
-            <img src="${item.image}" alt="${item.name}" />
-            <div class="cart-item-details">
-              <div class="cart-item-title">${item.name}</div>
-              <div class="cart-item-price">${item.price * item.qty} ر.س</div>
-              <div class="qty-controls">
-                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-                <span>${item.qty}</span>
-                <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-              </div>
-            </div>
-            <button class="remove-btn" onclick="removeItem(${item.id})">حذف</button>
-          </div>
-        `).join("");
+        itemsEl.innerHTML = cart.map(function(item) {
+          return (
+            '<div class="cart-item">' +
+              '<img src="' + item.image + '" alt="' + item.name + '" />' +
+              '<div class="cart-item-details">' +
+                '<div class="cart-item-title">' + item.name + '</div>' +
+                '<div class="cart-item-price">' + (item.price * item.qty) + ' ر.س</div>' +
+                '<div class="qty-controls">' +
+                  '<button class="qty-btn" onclick="changeQty(' + item.id + ', -1)">-</button>' +
+                  '<span>' + item.qty + '</span>' +
+                  '<button class="qty-btn" onclick="changeQty(' + item.id + ', 1)">+</button>' +
+                '</div>' +
+              '</div>' +
+              '<button class="remove-btn" onclick="removeItem(' + item.id + ')">حذف</button>' +
+            '</div>'
+          );
+        }).join("");
       }
 
-      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const subtotal = cart.reduce(function(s, i) { return s + i.price * i.qty; }, 0);
       const tax = subtotal * 0.15;
       document.getElementById("subtotalPrice").textContent = subtotal.toFixed(2) + " ر.س";
       document.getElementById("taxPrice").textContent = tax.toFixed(2) + " ر.س";
@@ -435,7 +641,10 @@
     }
 
     function checkout() {
-      if (cart.length === 0) return alert("السلة فارغة! أضف منتجاً أولاً.");
+      if (cart.length === 0) {
+        alert("السلة فارغة! أضف منتجاً أولاً.");
+        return;
+      }
       alert("تم استلام طلبك بنجاح في متجر فهد! (هذه محاكاة لمشروع مدرسي)");
       cart = [];
       updateCartUI();
@@ -446,9 +655,10 @@
       const t = document.getElementById("toast");
       t.textContent = msg;
       t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 2000);
+      setTimeout(function() { t.style.display = "none"; }, 2000);
     }
 
+    // التشغيل الأولي
     renderProducts();
     updateCartUI();
   </script>
